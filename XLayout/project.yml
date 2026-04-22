@@ -26,7 +26,7 @@ targets:
       base:
         INFOPLIST_FILE: XLayout/Info.plist
         CODE_SIGN_ENTITLEMENTS: XLayout/XLayout.entitlements
-        ENABLE_APP_SANDBOX: YES
+        ENABLE_APP_SANDBOX: NO
         ENABLE_HARDENED_RUNTIME: YES
         DEVELOPMENT_TEAM: 5JJTMSTZVG
     info:

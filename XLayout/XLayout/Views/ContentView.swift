@@ -16,6 +16,7 @@ struct ContentView: View {
         }
         .frame(minWidth: 500, minHeight: 400)
         .onAppear {
+            AccessibilityHelper.requestAccessibility()
             startAccessibilityCheck()
         }
         .onDisappear {

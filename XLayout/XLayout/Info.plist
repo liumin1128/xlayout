@@ -22,6 +22,8 @@
 	<string>1</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
 	<key>NSAccessibilityUsageDescription</key>
 	<string>XLayout 需要辅助功能权限来读取和操控窗口位置，以实现窗口布局的保存和恢复功能。</string>
 </dict>

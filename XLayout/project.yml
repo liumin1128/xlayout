@@ -40,4 +40,5 @@ targets:
         CFBundlePackageType: APPL
         CFBundleExecutable: XLayout
         LSMinimumSystemVersion: "13.0"
+        LSApplicationCategoryType: public.app-category.utilities
         NSAccessibilityUsageDescription: "XLayout 需要辅助功能权限来读取和操控窗口位置，以实现窗口布局的保存和恢复功能。"

@@ -18,6 +18,7 @@
 		491EAE0D51255D150A6BC100 /* LayoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CDCD3CE4A3484964B291B42 /* LayoutListView.swift */; };
 		90DB9B42EE279B0408961330 /* Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BCD0B459CD7B85225C1342D /* Layout.swift */; };
 		A0E02133C6EF01415C81B194 /* LayoutRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4130E1C0DA8FC1DB9F2D8DB /* LayoutRowView.swift */; };
+		AA1122334455667788990011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB2233445566778899001122 /* Assets.xcassets */; };
 		AC31FB2F0D5D133229B15F15 /* MonitorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4553D93065CA62526D78DC /* MonitorConfig.swift */; };
 		BB556E88154782A58144CDA6 /* LayoutRestoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CF46728D86E2273CDC271F3 /* LayoutRestoreService.swift */; };
 		D9EA1F020A411E0774DE3CE7 /* WindowCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C233B0434955707524A099 /* WindowCaptureService.swift */; };
@@ -36,6 +37,7 @@
 		5CF46728D86E2273CDC271F3 /* LayoutRestoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutRestoreService.swift; sourceTree = "<group>"; };
 		6F5BDE1A69600182C935E0AA /* LayoutDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutDocument.swift; sourceTree = "<group>"; };
 		B002E2137514F534FC4072F9 /* AccessibilityGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityGuideView.swift; sourceTree = "<group>"; };
+		BB2233445566778899001122 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CBD4C2C9CBF8384A77DD48FF /* XLayoutApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XLayoutApp.swift; sourceTree = "<group>"; };
 		D1C82C73FE5CF218F2AC4226 /* XLayout.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = XLayout.entitlements; sourceTree = "<group>"; };
 		D55D5CAE61F7C4B31E2F90B7 /* RestoreReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestoreReportView.swift; sourceTree = "<group>"; };
@@ -100,6 +102,7 @@
 		E638835CEB88D5A760E6C26B /* XLayout */ = {
 			isa = PBXGroup;
 			children = (
+				BB2233445566778899001122 /* Assets.xcassets */,
 				38265F50E376AF3ABA951A66 /* Info.plist */,
 				D1C82C73FE5CF218F2AC4226 /* XLayout.entitlements */,
 				CBD4C2C9CBF8384A77DD48FF /* XLayoutApp.swift */,
@@ -118,6 +121,7 @@
 			buildConfigurationList = 9C2EF4174DB8586C2F28C224 /* Build configuration list for PBXNativeTarget "XLayout" */;
 			buildPhases = (
 				A87B8A4F97B1B5D2113C8FCA /* Sources */,
+				CC1122334455667788990011 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -163,6 +167,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		CC1122334455667788990011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1122334455667788990011 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		A87B8A4F97B1B5D2113C8FCA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -193,11 +208,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = XLayout/XLayout.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_APP_SANDBOX = NO;
+				DEVELOPMENT_TEAM = 5JJTMSTZVG;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = XLayout/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -244,6 +262,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5JJTMSTZVG;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -272,11 +291,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = XLayout/XLayout.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_APP_SANDBOX = NO;
+				DEVELOPMENT_TEAM = 5JJTMSTZVG;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = XLayout/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -323,6 +345,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5JJTMSTZVG;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;

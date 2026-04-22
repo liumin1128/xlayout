@@ -2,10 +2,6 @@ import AppKit
 import ApplicationServices
 import CoreGraphics
 
-// 声明私有 API：获取 AXUIElement 对应的 CGWindowID
-@_silgen_name("_AXUIElementGetWindow")
-func _AXUIElementGetWindow(_ element: AXUIElement, _ windowID: UnsafeMutablePointer<CGWindowID>) -> AXError
-
 /// 窗口捕获服务：通过 Accessibility API 获取所有窗口信息
 final class WindowCaptureService {
 
@@ -71,8 +67,9 @@ final class WindowCaptureService {
 
         for app in runningApps {
             guard let bundleId = app.bundleIdentifier else { continue }
+            let pid = app.processIdentifier
 
-            let appElement = AXUIElementCreateApplication(app.processIdentifier)
+            let appElement = AXUIElementCreateApplication(pid)
             var windowsRef: CFTypeRef?
             let result = AXUIElementCopyAttributeValue(appElement, kAXWindowsAttribute as CFString, &windowsRef)
 
@@ -83,6 +80,7 @@ final class WindowCaptureService {
                     from: axWindow,
                     appName: app.localizedName ?? bundleId,
                     appBundleId: bundleId,
+                    pid: pid,
                     windowIndex: windowIndex,
                     zOrderMap: zOrderMap,
                     fallbackZIndex: &globalZIndex
@@ -104,6 +102,7 @@ final class WindowCaptureService {
         from axWindow: AXUIElement,
         appName: String,
         appBundleId: String,
+        pid: pid_t,
         windowIndex: Int,
         zOrderMap: [CGWindowID: Int],
         fallbackZIndex: inout Int
@@ -139,7 +138,7 @@ final class WindowCaptureService {
 
         // 确定 zIndex
         let zIndex: Int
-        if let cgWindowId = getCGWindowID(for: axWindow),
+        if let cgWindowId = findCGWindowID(pid: pid, position: position, size: size),
            let z = zOrderMap[cgWindowId] {
             zIndex = z
         } else {
@@ -180,11 +179,33 @@ final class WindowCaptureService {
         return map
     }
 
-    /// 获取 AXUIElement 对应的 CGWindowID
-    private func getCGWindowID(for element: AXUIElement) -> CGWindowID? {
-        var windowId: CGWindowID = 0
-        let result = _AXUIElementGetWindow(element, &windowId)
-        return result == .success ? windowId : nil
+    /// 通过 PID + 窗口位置/大小匹配 CGWindowList 获取 CGWindowID（公开 API）
+    private func findCGWindowID(pid: pid_t, position: CGPoint, size: CGSize) -> CGWindowID? {
+        guard let windowList = CGWindowListCopyWindowInfo(
+            [.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID
+        ) as? [[String: Any]] else {
+            return nil
+        }
+
+        for info in windowList {
+            guard let ownerPID = info[kCGWindowOwnerPID as String] as? Int32,
+                  ownerPID == pid,
+                  let bounds = info[kCGWindowBounds as String] as? [String: Any],
+                  let x = bounds["X"] as? CGFloat,
+                  let y = bounds["Y"] as? CGFloat,
+                  let w = bounds["Width"] as? CGFloat,
+                  let h = bounds["Height"] as? CGFloat,
+                  let windowId = info[kCGWindowNumber as String] as? CGWindowID else {
+                continue
+            }
+
+            if abs(x - position.x) < 2 && abs(y - position.y) < 2 &&
+               abs(w - size.width) < 2 && abs(h - size.height) < 2 {
+                return windowId
+            }
+        }
+
+        return nil
     }
 
     // MARK: - 显示器归属判定

@@ -11,6 +11,7 @@ struct WindowInfo: Codable, Identifiable {
     var windowTitle: String?
     let windowIndex: Int
     let displayId: Int
+    var workspacePath: String?
 
     // MARK: - 便利属性
 
@@ -39,7 +40,8 @@ struct WindowInfo: Codable, Identifiable {
         appName: String,
         windowTitle: String?,
         windowIndex: Int,
-        displayId: Int
+        displayId: Int,
+        workspacePath: String? = nil
     ) -> WindowInfo {
         WindowInfo(
             id: UUID().uuidString,
@@ -50,7 +52,8 @@ struct WindowInfo: Codable, Identifiable {
             appName: appName,
             windowTitle: windowTitle,
             windowIndex: windowIndex,
-            displayId: displayId
+            displayId: displayId,
+            workspacePath: workspacePath
         )
     }
 }
